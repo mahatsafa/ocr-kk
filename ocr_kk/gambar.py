@@ -10,6 +10,9 @@ from PIL import Image, ImageOps
 SISI_MAKS = int(os.environ.get('OCR_SISI_MAKS', 2400))
 # Foto yang terlalu kecil (mis. kiriman WhatsApp) diperbesar dulu supaya tulisan tabel terdeteksi.
 SISI_MIN = 2000
+# Halaman yang sisi terpendeknya di bawah ini (mis. potongan PDF 2400x20 px) bukan KK; RapidOCR gagal
+# dengan ResizeImgError pada gambar setipis itu (terukur: tinggi 20 px galat, 31 px aman), jadi tidak dibaca.
+SISI_PENDEK_MIN = 100
 
 
 def jenis_file(data: bytes) -> str | None:
